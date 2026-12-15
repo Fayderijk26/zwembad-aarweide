@@ -355,10 +355,12 @@ export function Hero() {
           <div className="border-t border-line bg-bg-alt p-[clamp(22px,4vw,44px)] min-[900px]:border-t-0 min-[900px]:border-l" aria-live="polite">
             <p className="text-sm font-bold text-muted">Vandaag</p>
             <p className="mt-1 flex items-center gap-3 font-display text-xl font-extrabold">
-              <span
-                aria-hidden="true"
-                className={`size-3.5 flex-none rounded-full ${state === "open" ? "bg-go" : state === "later" ? "bg-sun" : "bg-coral"}`}
-              />
+              {status && (
+                <span
+                  aria-hidden="true"
+                  className={`size-3.5 flex-none rounded-full ${state === "open" ? "bg-go" : state === "later" ? "bg-sun" : "bg-coral"}`}
+                />
+              )}
               {status?.main ?? "Openingstijden"}
             </p>
             <p className="mt-1 text-muted">
