@@ -1,0 +1,47 @@
+# Beheerscherm voor nieuwsberichten (Sveltia CMS). Uitleg voor medewerkers: BEHEER.md in de repository.
+backend:
+  name: github
+  repo: Fayderijk26/zwembad-aarweide
+  branch: main
+  commit_messages:
+    create: "Nieuws: {{slug}} toegevoegd"
+    update: "Nieuws: {{slug}} bijgewerkt"
+    delete: "Nieuws: {{slug}} verwijderd"
+    uploadMedia: "Foto {{path}} toegevoegd"
+
+locale: nl
+media_folder: public/images/nieuws
+public_folder: /images/nieuws
+
+collections:
+  - name: nieuws
+    label: Nieuws
+    label_singular: Nieuwsbericht
+    description: Berichten verschijnen op de site zodra je op Opslaan drukt (na een à twee minuten).
+    folder: content/nieuws
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{date}} · {{title}}"
+    fields:
+      - { name: title, label: Titel, widget: string, hint: "Kort en duidelijk, bijvoorbeeld: Zaterdag eerder dicht door onweer" }
+      - { name: date, label: Datum, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - name: tag
+        label: Onderwerp
+        widget: select
+        options: [Seizoen, Activiteiten, Stichting, Werken]
+        default: Seizoen
+      - { name: summary, label: Korte samenvatting, widget: text, hint: "Eén of twee zinnen. Staat in de lijst met berichten en op de homepage." }
+      - { name: image, label: Foto (mag leeg blijven), widget: image, required: false }
+      - { name: imageAlt, label: Wat staat er op de foto?, widget: string, required: false, hint: "Voor wie de foto niet kan zien, bijvoorbeeld: Het diepe bad op een zonnige ochtend" }
+      - { name: body, label: Tekst, widget: markdown }
+      - name: links
+        label: Knoppen onder het bericht (mag leeg blijven)
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Tekst op de knop, widget: string }
+          - { name: href, label: Link, widget: string, hint: "Een webadres (https://...) of een pagina van deze site, zoals /huisregels/" }
