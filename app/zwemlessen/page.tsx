@@ -27,9 +27,9 @@ export default function Page() {
         <div className="wrap">
           <dl className="m-0 grid gap-4 min-[600px]:grid-cols-2 min-[1000px]:grid-cols-4">
             {zwemlessen.facts.map((f) => (
-              <div key={f.label} className="rounded-[24px] border border-line bg-surface p-6">
-                <dt className="text-xs font-bold tracking-[0.1em] text-muted uppercase">{f.label}</dt>
-                <dd className="m-0 mt-2 font-display text-xl font-bold tracking-[-0.01em]">{f.value}</dd>
+              <div key={f.label} className="rounded-md border border-line bg-surface p-6">
+                <dt className="text-sm font-bold text-muted">{f.label}</dt>
+                <dd className="m-0 mt-2 font-display text-xl font-bold ">{f.value}</dd>
               </div>
             ))}
           </dl>

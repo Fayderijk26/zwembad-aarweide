@@ -1,12 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { links } from "@/content/site";
+import { hoursList, links, season, temps, ticket } from "@/content/site";
 import heroPhoto from "@/public/images/hero.webp";
 import { ExternalLink } from "./ExternalLink";
+import { useOpeningStatus } from "./useOpeningStatus";
 
 /** Wit = water, zwart = de rest. Zelfde verhouding als de foto. */
 const MASK_SRC = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/hero-water-mask.png`;
@@ -14,13 +14,10 @@ const MASK_SRC = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/hero-water-m
 const ALIGN: [number, number] = [0.55, 0.55];
 const RIPPLES = 10;
 
-const rise = (i: number) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.9, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] as const },
-});
-
 export function Hero() {
+  const status = useOpeningStatus();
+  const state = status?.state ?? "closed";
+  const todayRow = hoursList.find((r) => r.day !== null && r.day === status?.today);
   const heroRef = useRef<HTMLElement>(null);
   const stickRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLImageElement>(null);
@@ -333,39 +330,57 @@ export function Hero() {
           <span className="pointer-coarse:hidden">Klik op het water</span>
           <span className="hidden pointer-coarse:inline">Tik op het water</span>
         </div>
-        <div className="hero-copy">
-          <div className="wrap">
-            <motion.p
-              {...rise(0)}
-              className="mb-3.5 inline-flex items-center gap-2.5 text-sm font-bold tracking-[0.08em] uppercase before:h-[3px] before:w-7 before:rounded-sm before:bg-sun before:content-['']"
-            >
-              Openluchtzwembad · Nieuwveen
-            </motion.p>
-            <motion.h1
-              initial={{ y: 24 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-4 text-[clamp(2.5rem,7vw,5.4rem)] font-black tracking-[-0.03em] [text-shadow:0_2px_28px_rgba(2,18,32,.4)]"
-            >
-              Zwembad Aarweide
-            </motion.h1>
-            <motion.p
-              {...rise(2)}
-              className="mb-6 max-w-[36ch] text-lead [text-shadow:0_1px_14px_rgba(2,18,32,.45)]"
-            >
-              Drie baden, een grote glijbaan en een zonneweide midden in het Groene Hart.
-            </motion.p>
-            <motion.div {...rise(3)} className="flex flex-wrap gap-3">
+        <div className="hero-tide" aria-hidden="true" />
+      </div>
+
+      {/* infobord: wie zijn we en hoe staat het er vandaag voor */}
+      <div className="wrap relative z-10 -mt-[clamp(72px,12vh,140px)] max-[700px]:mt-0 max-[700px]:px-0">
+        <div className="grid border-t-8 border-board bg-white shadow-[0_18px_40px_-24px_rgba(15,34,54,.45)] min-[900px]:grid-cols-[1.35fr_1fr]">
+          <div className="p-[clamp(22px,4vw,44px)]">
+            <p className="kicker">Openluchtzwembad in Nieuwveen</p>
+            <h1 className="text-hero">Zwembad Aarweide</h1>
+            <p className="mt-4 max-w-[44ch] text-lead text-muted">
+              Drie buitenbaden, een grote glijbaan en een zonneweide in het Groene Hart. Gerund door een stichting en
+              vrijwilligers.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <ExternalLink className="btn btn-sun" href={links.tickets}>
-                Koop kaartjes
+                Kaartjes kopen
               </ExternalLink>
-              <Link className="btn btn-ghost" href="/openingstijden/">
-                Openingstijden
+              <Link className="btn btn-line" href="/huisregels/">
+                Huisregels
               </Link>
-            </motion.div>
+            </div>
+          </div>
+          <div className="border-t border-line bg-bg-alt p-[clamp(22px,4vw,44px)] min-[900px]:border-t-0 min-[900px]:border-l" aria-live="polite">
+            <p className="text-sm font-bold text-muted">Vandaag</p>
+            <p className="mt-1 flex items-center gap-3 font-display text-xl font-extrabold">
+              <span
+                aria-hidden="true"
+                className={`size-3.5 flex-none rounded-full ${state === "open" ? "bg-go" : state === "later" ? "bg-sun" : "bg-coral"}`}
+              />
+              {status?.main ?? "Openingstijden"}
+            </p>
+            <p className="mt-1 text-muted">
+              {status ? (todayRow ? `Vandaag ${todayRow.time} uur.` : status.sub) : season.label}
+            </p>
+            <dl className="mt-5 grid grid-cols-3 gap-4 border-t border-line pt-5">
+              <div>
+                <dt className="text-sm text-muted">Los kaartje</dt>
+                <dd className="font-display text-lg font-extrabold whitespace-nowrap">{ticket.price}</dd>
+              </div>
+              {temps.map((t) => (
+                <div key={t.label}>
+                  <dt className="text-sm text-muted">{t.label}</dt>
+                  <dd className="font-display text-lg font-extrabold whitespace-nowrap tabular-nums">{t.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-sm">
+              <Link href="/openingstijden/">Alle openingstijden</Link> · <Link href="/tarieven/">Tarieven</Link>
+            </p>
           </div>
         </div>
-        <div className="hero-tide" aria-hidden="true" />
       </div>
     </section>
   );

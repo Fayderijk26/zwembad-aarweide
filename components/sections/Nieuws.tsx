@@ -1,56 +1,50 @@
+import Image from "next/image";
 import Link from "next/link";
-import { formatDate, posts } from "@/content/nieuws";
-import { Reveal } from "../Reveal";
-import { SectionHeader } from "./SectionHeader";
+import { formatDate } from "@/content/nieuws";
+import { getTeasers } from "@/lib/news";
 
-/** Laatste drie berichten op de homepage. */
+/** Laatste berichten op de homepage: één groot, drie in een lijst. */
 export function Nieuws() {
-  const [first, ...rest] = posts.slice(0, 3);
+  const [first, ...rest] = getTeasers().slice(0, 4);
   return (
-    <section className="section-pad">
+    <section className="section-pad" aria-labelledby="nieuws-kop">
       <div className="wrap">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeader kicker="Nieuws" title="Het laatste van het zwembad" />
-          <Link href="/nieuws/" className="btn btn-line">
-            Alle berichten
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b-4 border-board pb-4">
+          <h2 id="nieuws-kop" className="h2">
+            Nieuws
+          </h2>
+          <Link href="/nieuws/" className="font-bold">
+            Alle berichten →
           </Link>
         </div>
-        <Reveal className="mt-10 grid gap-5 min-[900px]:grid-cols-[7fr_5fr]" delay={0.08}>
-          <Link
-            href={`/nieuws/${first.slug}/`}
-            className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[28px] bg-board p-[clamp(24px,4vw,40px)] text-board-fg no-underline"
-          >
-            <span aria-hidden="true" className="news-ripple" />
-            <span className="relative mb-auto inline-flex w-fit rounded-full bg-sun px-3 py-1 text-xs font-bold tracking-[0.08em] text-ink uppercase">
-              {first.tag}
+        <div className="grid gap-x-12 min-[900px]:grid-cols-[6fr_5fr]">
+          <Link href={`/nieuws/${first.slug}/`} className="group block border-b border-line py-7 no-underline min-[900px]:border-b-0">
+            {first.image && (
+              <span className="relative mb-5 block aspect-[16/9] overflow-hidden bg-bg-alt">
+                <Image src={first.image} alt={first.imageAlt ?? ""} fill sizes="(min-width: 900px) 55vw, 100vw" className="object-cover" />
+              </span>
+            )}
+            <span className="text-sm text-muted">
+              <time dateTime={first.date}>{formatDate(first.date)}</time> · {first.tag}
             </span>
-            <time dateTime={first.date} className="relative mt-10 text-sm text-board-muted">
-              {formatDate(first.date)}
-            </time>
-            <h3 className="relative mt-2 max-w-[20ch] text-[clamp(1.6rem,3vw,2.3rem)] font-bold tracking-[-0.02em] group-hover:underline group-hover:decoration-sun group-hover:decoration-[3px]">
-              {first.title}
-            </h3>
-            <p className="relative mt-3 max-w-[48ch] text-board-muted">{first.summary}</p>
+            <h3 className="mt-2 text-[clamp(1.6rem,3vw,2.2rem)] text-fg group-hover:text-pool">{first.title}</h3>
+            <p className="mt-3 max-w-[52ch] text-lead text-muted">{first.summary}</p>
+            <span className="mt-4 inline-block font-bold text-pool group-hover:underline">Lees het bericht</span>
           </Link>
-          <ul className="m-0 grid list-none gap-5 p-0">
+          <ul className="m-0 list-none p-0">
             {rest.map((p) => (
-              <li key={p.slug}>
-                <Link
-                  href={`/nieuws/${p.slug}/`}
-                  className="group block h-full rounded-[22px] border border-line bg-surface p-6 no-underline transition hover:-translate-y-1 hover:shadow-[0_14px_40px_-18px_rgba(11,44,71,.45)]"
-                >
+              <li key={p.slug} className="border-b border-line">
+                <Link href={`/nieuws/${p.slug}/`} className="group block py-5 no-underline">
                   <span className="text-sm text-muted">
                     <time dateTime={p.date}>{formatDate(p.date)}</time> · {p.tag}
                   </span>
-                  <h3 className="mt-2 text-lg font-bold tracking-[-0.01em] text-fg group-hover:underline group-hover:decoration-sun group-hover:decoration-[3px]">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted">{p.summary}</p>
+                  <h3 className="mt-1 text-lg text-fg group-hover:text-pool">{p.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{p.summary}</p>
                 </Link>
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

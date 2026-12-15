@@ -23,7 +23,7 @@ export default function Page() {
     <>
       <PageHeader
         kicker="Over ons"
-        title="Zonder vrijwilligers geen zwembad"
+        title="Vrijwilligers"
         intro="Op het badpersoneel na draait Aarweide volledig op vrijwilligers. Hoeveel tijd je geeft, bepaal je zelf."
         crumbs={[{ href: "/stichting/", label: "Over ons" }]}
         sub={overNav}
@@ -39,7 +39,7 @@ export default function Page() {
             {vrijwilligers.points.map((p, i) => (
               <li
                 key={p.title}
-                className={`rounded-[24px] p-6 ${i === 0 ? "bg-sun text-ink" : "border border-line bg-surface"}`}
+                className={`rounded-md p-6 ${i === 0 ? "bg-sun text-ink" : "border border-line bg-surface"}`}
               >
                 <b className="block font-display text-lg">{p.title}</b>
                 <span className={`mt-2 block ${i === 0 ? "" : "text-muted"}`}>{p.text}</span>
@@ -57,7 +57,7 @@ export default function Page() {
       >
         <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
           {vrijwilligers.teams.map((t) => (
-            <li key={t} className="rounded-full border-2 border-fg px-5 py-2.5 font-semibold">
+            <li key={t} className="rounded-sm border-2 border-fg px-5 py-2.5 font-semibold">
               {t}
             </li>
           ))}
@@ -67,8 +67,8 @@ export default function Page() {
       <Block kicker="Aanmelden" title="Zo meld je je aan">
         <ol className="m-0 grid list-none gap-4 p-0">
           {steps.map((s, i) => (
-            <li key={i} className="flex gap-4 rounded-[20px] border border-line bg-surface p-5">
-              <span className="grid size-9 flex-none place-items-center rounded-full bg-sun font-display font-black text-ink">
+            <li key={i} className="flex gap-4 rounded-md border border-line bg-surface p-5">
+              <span className="grid size-9 flex-none place-items-center rounded-full bg-sun font-display font-extrabold text-ink">
                 {i + 1}
               </span>
               <span className="pt-1.5">{s}</span>

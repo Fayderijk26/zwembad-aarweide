@@ -1,0 +1,37 @@
+# Alternatief beheerscherm: Pages CMS (https://app.pagescms.org). Zelfde berichten, zelfde velden als public/admin/config.yml.
+# Met Pages CMS kun je medewerkers per e-mail uitnodigen; zij hebben dan geen GitHub-account nodig.
+media:
+  input: public/images/nieuws
+  output: /images/nieuws
+content:
+  - name: nieuws
+    label: Nieuws
+    type: collection
+    path: content/nieuws
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, tag]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: date, label: Datum, type: date, required: true }
+      - name: tag
+        label: Onderwerp
+        type: select
+        default: Seizoen
+        options:
+          values: [Seizoen, Activiteiten, Stichting, Werken]
+      - { name: summary, label: Korte samenvatting, type: text, required: true }
+      - { name: image, label: Foto (mag leeg blijven), type: image }
+      - { name: imageAlt, label: Wat staat er op de foto?, type: string }
+      - name: links
+        label: Knoppen onder het bericht
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Tekst op de knop, type: string }
+          - { name: href, label: Link, type: string }
+      - { name: body, label: Tekst, type: rich-text }

@@ -144,16 +144,22 @@ export const baths = [
   {
     name: "Wedstrijdbad",
     tag: "25 meter",
+    photo: "/images/galerij/diepe-bad-1.webp",
+    alt: "Het diepe wedstrijdbad met baanlijnen en startblokken, omringd door hoge bomen",
     text: "Het diepe bad voor baantjes en de startblokken. Je hebt een zwemdiploma nodig. Duiken mag alleen bij de startblokken.",
   },
   {
     name: "Recreatiebad",
     tag: "Ondiep",
+    photo: "/images/galerij/ondiepe-bad-1.webp",
+    alt: "Het ondiepe recreatiebad met de rode glijbaan op de achtergrond",
     text: "Het bad om te spelen en af te koelen, met de grote glijbaan en de ligweide ernaast.",
   },
   {
     name: "Peuterbad",
     tag: "Kleintjes",
+    photo: "/images/galerij/peuterbad-2.webp",
+    alt: "Het peuterbad met een regenboogglijbaan en een zeehondfiguur",
     text: "Een apart bad voor de kleinsten, met een eigen zonneweide ernaast.",
   },
 ];
@@ -339,13 +345,46 @@ export const activities: Activity[] = [
 
 /* ---------- huisregels ---------- */
 
-export const rulesSummary = [
-  { title: "Zwemdiploma voor het diepe bad", text: "Kinderen zonder diploma mogen het perron bij het diepe bad niet op." },
-  { title: "Zonder diploma met begeleider", text: "Een begeleider van 18 jaar of ouder in badkleding, die goed kan zwemmen." },
-  { title: "Badkleding in en rond de baden", text: "Ook voor baby's en peuters, glijbaan inbegrepen. Op de ligweide mag gewone kleding." },
-  { title: "Duiken met beleid", text: "In de ondiepe baden niet. In het diepe bad alleen bij de startblokken." },
-  { title: "Geen glas, geen huisdieren", text: "Op de sluitingsdag is de hondenplons de uitzondering." },
-  { title: "Waardevolle spullen thuis", text: "Kluisjes huur je bij het kassagebouw. Het bezoek is op eigen risico." },
+/**
+ * De regels als bordjes, zoals bij het zwembad zelf: blauw = zo hoort het, rood = mag niet.
+ * `icon` is de naam van een pictogram in components/RuleSign.tsx.
+ */
+export type RuleSignIcon = "diploma" | "begeleider" | "badkleding" | "zwembandjes" | "waterbak" | "rennen" | "duiken" | "glas" | "hond" | "eten" | "alcohol";
+
+export const ruleSigns: { must: { icon: RuleSignIcon; title: string; text: string }[]; mustNot: { icon: RuleSignIcon; title: string; text: string }[] } = {
+  must: [
+    { icon: "diploma", title: "Zwemdiploma voor het diepe bad", text: "Zonder diploma mag je niet in het diepe bad en niet op het perron eromheen." },
+    { icon: "begeleider", title: "Geen diploma? Dan met begeleider", text: "Kinderen zonder diploma komen alleen binnen met iemand van 18 jaar of ouder, in badkleding, die goed kan zwemmen." },
+    { icon: "badkleding", title: "Badkleding in en rond de baden", text: "Ook voor baby's en peuters, en ook op de glijbaan. Op de ligweide mag gewone kleding." },
+    { icon: "zwembandjes", title: "Alleen goedgekeurde zwembandjes", text: "In het instructiebad, en altijd onder toezicht van een volwassene." },
+    { icon: "waterbak", title: "Via de waterbakken naar de baden", text: "Op de perrons loop je op blote voeten of badslippers." },
+  ],
+  mustNot: [
+    { icon: "rennen", title: "Niet rennen", text: "Niet op de perrons rond de baden." },
+    { icon: "duiken", title: "Niet duiken in de ondiepe baden", text: "In het diepe bad alleen bij de startblokken." },
+    { icon: "glas", title: "Geen glas", text: "Glaswerk mag het terrein niet op." },
+    { icon: "hond", title: "Geen huisdieren", text: "Alleen bij de hondenplons op de laatste dag van het seizoen." },
+    { icon: "eten", title: "Niet eten of drinken in het water", text: "Eten en drinken doe je buiten de baden." },
+    { icon: "alcohol", title: "Geen alcohol of drugs", text: "Wie onder invloed is, wordt van het terrein gestuurd." },
+  ],
+};
+
+/** Welk bad mag je in, met en zonder zwemdiploma. */
+export const bathAccess = [
+  {
+    bath: "Diepe bad",
+    sub: "Wedstrijdbad, 25 meter",
+    withDiploma: "Ja. Duiken mag alleen bij de startblokken.",
+    without: "Nee. Ook niet op het perron eromheen, ook niet met een begeleider.",
+    withoutOk: false,
+  },
+  {
+    bath: "Ondiepe baden",
+    sub: "Recreatiebad en instructiebad",
+    withDiploma: "Ja. Niet duiken.",
+    without: "Ja, met een begeleider van 18+ in badkleding. In het instructiebad alleen met goedgekeurde zwembandjes en onder toezicht van een volwassene.",
+    withoutOk: true,
+  },
 ];
 
 export const houseRules: { title: string; rules: string[] }[] = [

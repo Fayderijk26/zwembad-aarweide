@@ -32,7 +32,7 @@ export function SponsorList({ sponsors }: { sponsors: Sponsor[] }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Zoek een sponsor of plaats"
-            className="w-full rounded-full border-2 border-line bg-surface px-5 py-3 text-md text-fg outline-none placeholder:text-muted focus:border-pool"
+            className="w-full rounded-sm border-2 border-line bg-surface px-5 py-3 text-md text-fg outline-none placeholder:text-muted focus:border-pool"
           />
         </label>
         <span className="text-sm text-muted" aria-live="polite">

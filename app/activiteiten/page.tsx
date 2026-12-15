@@ -15,10 +15,10 @@ export default function Page() {
     <>
       <PageHeader
         kicker={`Programma ${season.year}`}
-        title="Meer dan een duik"
+        title="Activiteiten"
         intro="Lessen, sportieve avonden en een afsluiting met bodypainting en honden in het water. Data voor het nieuwe seizoen verschijnen hier zodra ze bekend zijn."
         aside={
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[28px]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-md">
             <Image
               src={asset("/images/galerij/ondiepe-bad-1.webp")}
               alt="Het recreatiebad met de rode glijbaan"
@@ -33,7 +33,7 @@ export default function Page() {
       >
         <nav aria-label="Spring naar" className="flex flex-wrap gap-2">
           {activities.map((a) => (
-            <a key={a.id} href={`#${a.id}`} className="rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-board-fg no-underline hover:bg-white/20">
+            <a key={a.id} href={`#${a.id}`} className="rounded-sm border border-line bg-surface px-3.5 py-1.5 text-sm font-bold text-fg no-underline hover:border-board">
               {a.name}
             </a>
           ))}
@@ -46,15 +46,15 @@ export default function Page() {
             <Reveal key={a.id}>
               <article
                 id={a.id}
-                className={`grid scroll-mt-28 gap-x-10 gap-y-5 rounded-[28px] border p-[clamp(22px,4vw,44px)] min-[860px]:grid-cols-[5fr_7fr] ${
+                className={`grid scroll-mt-28 gap-x-10 gap-y-5 rounded-md border p-[clamp(22px,4vw,44px)] min-[860px]:grid-cols-[5fr_7fr] ${
                   i % 3 === 0 ? "border-transparent bg-bg-alt" : "border-line bg-surface"
                 }`}
               >
                 <div>
                   <p className="kicker">{a.when}</p>
-                  <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-[-0.02em]">{a.name}</h2>
+                  <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] font-bold ">{a.name}</h2>
                   {a.price && (
-                    <span className="mt-4 inline-flex rounded-full bg-sun px-4 py-1.5 font-display text-sm font-bold text-ink">
+                    <span className="mt-4 inline-flex rounded-sm bg-sun px-4 py-1.5 font-display text-sm font-bold text-ink">
                       {a.price}
                     </span>
                   )}

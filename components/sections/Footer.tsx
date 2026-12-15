@@ -6,12 +6,12 @@ import { Logo } from "../Logo";
 export function Footer() {
   const groups = nav.filter((g) => g.items);
   return (
-    <footer className="foot relative bg-board text-board-muted">
+    <footer className="relative border-t-8 border-sun bg-board text-board-muted">
       <div className="wrap grid gap-x-10 gap-y-12 pt-[clamp(56px,8vw,96px)] pb-10 min-[900px]:grid-cols-[5fr_7fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-3 text-board-fg no-underline">
             <Logo size={40} />
-            <span className="font-display text-xl font-bold tracking-[-0.01em]">Zwembad Aarweide</span>
+            <span className="font-display text-xl font-extrabold ">Zwembad Aarweide</span>
           </Link>
           <p className="mt-5 max-w-[34ch]">
             Openluchtzwembad in Nieuwveen, gerund door een stichting en vrijwilligers.
@@ -41,7 +41,7 @@ export function Footer() {
         <nav aria-label="Alle pagina's" className="grid grid-cols-2 gap-8 min-[600px]:grid-cols-3">
           {groups.map((g) => (
             <div key={g.label}>
-              <p className="mb-3 text-xs font-bold tracking-[0.12em] text-sun uppercase">{g.label}</p>
+              <p className="mb-3 text-sm font-bold text-sun">{g.label}</p>
               <ul className="m-0 grid list-none gap-2 p-0">
                 {g.items!.map((it) => (
                   <li key={it.href}>
@@ -54,7 +54,7 @@ export function Footer() {
             </div>
           ))}
           <div>
-            <p className="mb-3 text-xs font-bold tracking-[0.12em] text-sun uppercase">Meer</p>
+            <p className="mb-3 text-sm font-bold text-sun">Meer</p>
             <ul className="m-0 grid list-none gap-2 p-0">
               {[
                 { href: "/nieuws/", label: "Nieuws" },

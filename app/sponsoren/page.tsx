@@ -16,7 +16,7 @@ export default function Page() {
     <>
       <PageHeader
         kicker="Over ons"
-        title="Dankzij hen blijft het water blauw"
+        title="Sponsoren"
         intro={`${sponsors.length} bedrijven uit de buurt steunen het zwembad. Samen met fondsen en inwoners maakten zij ook de grote renovatie mogelijk.`}
         crumbs={[{ href: "/stichting/", label: "Over ons" }]}
         sub={overNav}
@@ -54,15 +54,15 @@ export default function Page() {
             {packages.map((p, i) => (
               <li
                 key={p.title}
-                className={`flex flex-col rounded-[24px] p-6 ${i === 0 ? "bg-sun text-ink" : "border border-line bg-surface"}`}
+                className={`flex flex-col rounded-md p-6 ${i === 0 ? "bg-sun text-ink" : "border border-line bg-surface"}`}
               >
-                <span className="font-display text-2xl font-black whitespace-nowrap tabular-nums">{p.price}</span>
+                <span className="font-display text-2xl font-extrabold whitespace-nowrap tabular-nums">{p.price}</span>
                 <b className="mt-4 block">{p.title}</b>
                 <span className={`mt-1 text-sm ${i === 0 ? "" : "text-muted"}`}>{p.text}</span>
               </li>
             ))}
           </Reveal>
-          <div className="mt-10 grid gap-6 rounded-[28px] bg-board p-[clamp(24px,4vw,40px)] text-board-fg min-[900px]:grid-cols-[1fr_auto] min-[900px]:items-center">
+          <div className="mt-10 grid gap-6 rounded-md bg-board p-[clamp(24px,4vw,40px)] text-board-fg min-[900px]:grid-cols-[1fr_auto] min-[900px]:items-center">
             <div>
               <h3 className="font-display text-xl font-bold">Aanmelden</h3>
               <p className="mt-2 max-w-[60ch] text-board-muted">

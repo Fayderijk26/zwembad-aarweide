@@ -22,7 +22,7 @@ export default function Page() {
     <>
       <PageHeader
         kicker="Contact"
-        title="Zo kom je bij ons"
+        title="Adres en contact"
         intro="Mail heeft de voorkeur. De mailbox wordt niet dagelijks gelezen: in het seizoen krijg je binnen een week antwoord, daarbuiten kan het iets langer duren."
         crumbs={[{ href: "/openingstijden/", label: "Bezoek" }]}
         sub={bezoekNav}
@@ -37,7 +37,7 @@ export default function Page() {
 
       <section className="section-pad">
         <div className="wrap grid gap-4 min-[700px]:grid-cols-2 min-[1000px]:grid-cols-3">
-          <div className="rounded-[28px] bg-board p-8 text-board-fg min-[1000px]:row-span-2">
+          <div className="rounded-md bg-board p-8 text-board-fg min-[1000px]:row-span-2">
             <p className="kicker !text-sun">Bezoekadres</p>
             <address className="not-italic">
               <span className="block font-display text-2xl font-bold">{contact.visit.street}</span>
@@ -54,21 +54,21 @@ export default function Page() {
               </address>
             </div>
           </div>
-          <div className="rounded-[28px] border border-line bg-surface p-8">
+          <div className="rounded-md border border-line bg-surface p-8">
             <p className="kicker">Mail</p>
             <a className="text-lg font-bold [overflow-wrap:anywhere]" href={`mailto:${contact.email}`}>
               {contact.email}
             </a>
             <p className="mt-2 text-sm text-muted">Heeft de voorkeur.</p>
           </div>
-          <div className="rounded-[28px] border border-line bg-surface p-8">
+          <div className="rounded-md border border-line bg-surface p-8">
             <p className="kicker">Telefoon</p>
             <a className="font-display text-lg font-bold" href={contact.phoneHref}>
               {contact.phone}
             </a>
             <p className="mt-2 text-sm text-muted">Alleen tijdens openingstijden.</p>
           </div>
-          <div className="rounded-[28px] border border-line bg-surface p-8 min-[700px]:col-span-2">
+          <div className="rounded-md border border-line bg-surface p-8 min-[700px]:col-span-2">
             <p className="kicker">Volg het zwembad</p>
             <div className="flex flex-wrap gap-2.5">
               {social.map((s) => (

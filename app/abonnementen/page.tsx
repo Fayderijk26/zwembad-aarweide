@@ -20,7 +20,7 @@ export default function Page() {
     <>
       <PageHeader
         kicker={`Abonnementen · seizoen ${season.year}`}
-        title="Het hele seizoen zwemmen"
+        title="Abonnementen"
         intro="Je koopt je abonnement online bij Just Tickets en hebt het daarna altijd bij je in de app."
         crumbs={[{ href: "/openingstijden/", label: "Bezoek" }]}
         sub={bezoekNav}
@@ -35,8 +35,8 @@ export default function Page() {
           <p className="kicker">Zo werkt het</p>
           <ol className="mt-4 grid list-none gap-4 p-0 min-[800px]:grid-cols-3">
             {subscriptionSteps.map((s, i) => (
-              <li key={s.title} className="relative rounded-[24px] border border-line bg-surface p-7">
-                <span className="grid size-11 place-items-center rounded-full bg-sun font-display text-lg font-black text-ink">
+              <li key={s.title} className="relative rounded-md border border-line bg-surface p-7">
+                <span className="grid size-11 place-items-center rounded-full bg-sun font-display text-lg font-extrabold text-ink">
                   {i + 1}
                 </span>
                 <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
@@ -61,10 +61,10 @@ export default function Page() {
         title="Voorverkoop en normaal tarief"
         intro={`De voorverkoop liep tot en met ${subscriptions.presaleUntil}. Een fysieke pas kost ${subscriptions.pass} extra.`}
       >
-        <div className="overflow-x-auto rounded-[24px] border border-line bg-surface p-[clamp(16px,3vw,28px)]">
+        <div className="overflow-x-auto rounded-md border border-line bg-surface p-[clamp(16px,3vw,28px)]">
           <table className="w-full border-collapse text-sm tabular-nums min-[600px]:text-md">
             <thead>
-              <tr className="text-left text-xs tracking-[0.1em] text-muted uppercase">
+              <tr className="text-left text-xs text-muted">
                 <th scope="col" className="pb-3 font-bold">Abonnement</th>
                 <th scope="col" className="pb-3 text-right font-bold"><span className="min-[600px]:hidden">Voor&shy;verkoop</span><span className="max-[599px]:hidden">Voorverkoop</span></th>
                 <th scope="col" className="pb-3 text-right font-bold">Normaal</th>
@@ -113,7 +113,7 @@ export default function Page() {
       <Block tone="alt" kicker="Fysieke pas" title="Pas ophalen" intro="De ophaaldatum staat ook in de mail van Just Tickets, samen met je QR-code.">
         <ul className="m-0 grid list-none gap-3 p-0">
           {passPickup.map((p) => (
-            <li key={p} className="rounded-[20px] border border-line bg-surface px-6 py-5 font-semibold">
+            <li key={p} className="rounded-md border border-line bg-surface px-6 py-5 font-semibold">
               {p}
             </li>
           ))}

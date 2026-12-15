@@ -23,10 +23,10 @@ export default function Page() {
 
       <Block
         kicker="Elke week"
-        title="Van vroeg baantjes tot laat in de zon"
+        title="Tijden per dag"
         intro={<Dots items={hoursNotes} className="text-sm" />}
       >
-        <div className="rounded-[28px] bg-board p-[clamp(10px,2vw,20px)] text-board-fg">
+        <div className="border-t-4 border-board">
           <HoursList />
         </div>
       </Block>
@@ -45,7 +45,7 @@ export default function Page() {
       <Block kicker="Feestdagen" title={`Feestdagen ${season.year}`} intro="Op feestdagen is het zwembad open van 12:00 tot 18:00 uur.">
         <ul className="m-0 grid list-none gap-3 p-0 min-[600px]:grid-cols-2">
           {holidays.map((h) => (
-            <li key={h.label} className="rounded-[20px] border border-line bg-surface px-6 py-5">
+            <li key={h.label} className="rounded-md border border-line bg-surface px-6 py-5">
               <span className="block font-display text-lg font-bold">{h.label}</span>
               <span className="text-muted">{h.date} · 12:00 – 18:00</span>
             </li>

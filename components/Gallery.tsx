@@ -50,7 +50,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
             <button
               type="button"
               onClick={() => show(i)}
-              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[22px] border-0 bg-bg-alt p-0"
+              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-md border-0 bg-bg-alt p-0"
               aria-label={`${p.caption}: vergroot`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -90,7 +90,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
           <div className="grid h-full grid-rows-[1fr_auto] p-[max(16px,3vw)]" onClick={closeOnBackdrop}>
             <div className="grid min-h-0 place-items-center" onClick={closeOnBackdrop}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={base + cur.src} alt={cur.alt} className="max-h-full max-w-full rounded-[18px] object-contain" />
+              <img src={base + cur.src} alt={cur.alt} className="max-h-full max-w-full rounded-md object-contain" />
             </div>
             <div className="flex items-center justify-between gap-4 pt-4">
               <p className="m-0">

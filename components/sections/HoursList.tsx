@@ -14,17 +14,17 @@ export function HoursList() {
         return (
           <li
             key={row.label}
-            className={`flex items-center gap-4 border-b border-[rgba(231,244,250,.16)] px-[18px] py-[15px] text-md first:border-t ${
-              isToday ? "rounded-[10px] border-transparent bg-sun text-ink" : ""
+            className={`flex items-center gap-3 border-b border-line px-3 py-3 text-md ${
+              isToday ? "bg-sun text-ink" : ""
             }`}
           >
             <span className="min-w-[7.5em] font-semibold">{row.label}</span>
             {isToday && (
-              <span className="rounded-full bg-ink px-[9px] py-[3px] text-xs font-bold tracking-[0.06em] text-sun uppercase">
+              <span className="rounded-sm bg-ink px-2 py-0.5 text-xs font-bold text-sun">
                 Vandaag
               </span>
             )}
-            <span className={`ml-auto font-display text-sm tracking-[0.02em] ${isToday ? "font-bold" : "font-medium"}`}>
+            <span className={`ml-auto font-display text-md ${isToday ? "font-extrabold" : "font-semibold"}`}>
               {row.time}
             </span>
           </li>

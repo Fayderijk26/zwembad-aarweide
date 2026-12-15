@@ -1,41 +1,44 @@
+import Image from "next/image";
 import { baths, beside } from "@/content/site";
-import { Reveal } from "../Reveal";
-import { SectionHeader } from "./SectionHeader";
+import { asset } from "../ui";
 
 export function Baden() {
   return (
-    <section id="baden" className="section-pad">
+    <section id="baden" className="section-pad" aria-labelledby="baden-kop">
       <div className="wrap">
-        <div className="grid items-start gap-[clamp(28px,6vw,80px)] min-[861px]:grid-cols-[5fr_7fr]">
-          <SectionHeader
-            kicker="Zwemmen"
-            title="Drie baden en een grote weide"
-            intro="Veilig, schoon en buiten. Baantjes trekken, spelen in het water of languit op het gras: het kan allemaal op één terrein."
-          />
-          <Reveal as="ul" className="m-0 list-none border-t-2 border-fg p-0" delay={0.1}>
-            {baths.map((b) => (
-              <li key={b.name} className="grid grid-cols-[1fr_auto] gap-x-5 gap-y-1 border-b border-line py-6">
-                <h3 className="text-lg font-bold tracking-[-0.01em]">{b.name}</h3>
-                <span className="col-start-2 row-start-1 self-start rounded-full bg-sun px-[11px] py-[5px] text-xs font-bold tracking-[0.06em] whitespace-nowrap text-ink uppercase">
-                  {b.tag}
-                </span>
-                <p className="col-start-1 mt-1.5 max-w-[52ch] text-muted">{b.text}</p>
-              </li>
-            ))}
-          </Reveal>
+        <div className="border-b-4 border-board pb-4">
+          <h2 id="baden-kop" className="h2">
+            Drie baden en een grote weide
+          </h2>
+          <p className="mt-2 max-w-[60ch] text-muted">
+            Baantjes trekken, spelen in het water of languit op het gras: het kan allemaal op één terrein. Watertemperatuur:
+            diepe bad 23 °C, ondiepe baden 21 °C.
+          </p>
         </div>
-
-        <Reveal className="mt-[clamp(40px,6vw,72px)]">
-          <h3 className="mb-2 text-lg font-bold">Naast het water</h3>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-8">
-            {beside.map((item) => (
-              <div key={item.name} className="border-t border-line py-[18px]">
-                <b className="mb-1 block font-display text-sm font-medium">{item.name}</b>
-                <span className="block text-sm text-muted">{item.text}</span>
+        <ul className="m-0 mt-8 grid list-none gap-8 p-0 min-[800px]:grid-cols-3">
+          {baths.map((b) => (
+            <li key={b.name}>
+              <span className="relative block aspect-[4/3] overflow-hidden bg-bg-alt">
+                <Image src={asset(b.photo)} alt={b.alt} fill sizes="(min-width: 800px) 33vw, 100vw" className="object-cover" />
+              </span>
+              <div className="mt-4 flex items-baseline justify-between gap-3">
+                <h3 className="text-xl">{b.name}</h3>
+                <span className="rounded-sm bg-board px-2 py-0.5 text-sm font-bold whitespace-nowrap text-white">{b.tag}</span>
               </div>
-            ))}
-          </div>
-        </Reveal>
+              <p className="mt-2 text-muted">{b.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="mt-[clamp(40px,6vw,64px)] text-xl">Naast het water</h3>
+        <dl className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-x-8 border-t border-line">
+          {beside.map((item) => (
+            <div key={item.name} className="border-b border-line py-4">
+              <dt className="font-bold">{item.name}</dt>
+              <dd className="text-sm text-muted">{item.text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

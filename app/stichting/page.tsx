@@ -39,7 +39,7 @@ export default function Page() {
       <Block kicker="Bestuur" title="Wie het zwembad besturen">
         <ul className="m-0 grid list-none gap-3 p-0 min-[600px]:grid-cols-2">
           {stichting.board.map((b) => (
-            <li key={b.name} className="flex items-center gap-4 rounded-[20px] border border-line bg-surface p-5">
+            <li key={b.name} className="flex items-center gap-4 rounded-md border border-line bg-surface p-5">
               <span
                 aria-hidden="true"
                 className="grid size-12 flex-none place-items-center rounded-full bg-bg-alt font-display text-sm font-bold text-fg"
@@ -63,7 +63,7 @@ export default function Page() {
             {stichting.history.map((h) => (
               <li key={h.year} className="relative border-t-2 border-fg pt-6 pr-6 pb-6">
                 <span aria-hidden="true" className="absolute -top-[9px] left-0 size-4 rounded-full bg-sun ring-4 ring-bg-alt" />
-                <b className="font-display text-xl font-black tracking-[-0.02em]">{h.year}</b>
+                <b className="font-display text-xl font-extrabold ">{h.year}</b>
                 <p className="mt-2 text-sm text-muted">{h.text}</p>
               </li>
             ))}

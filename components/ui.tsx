@@ -9,8 +9,8 @@ export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? "
 type Crumb = { href: string; label: string };
 
 /**
- * Kop van een binnenpagina: donkerblauw water met een golvende rand naar de inhoud.
- * Dezelfde golf als de stijgende waterlijn in de hero, zodat elke pagina "onder water" begint.
+ * Kop van een binnenpagina: een lichte tegelwand met een donkerblauwe baanlijn eronder.
+ * Rustig en goed leesbaar; de inhoud van de pagina is de hoofdzaak.
  */
 export function PageHeader({
   kicker,
@@ -30,18 +30,18 @@ export function PageHeader({
   sub?: { href: string; label: string }[];
 }) {
   return (
-    <header className="page-head relative isolate overflow-hidden bg-board text-board-fg">
-      <div className="wrap relative pt-[clamp(28px,5vw,56px)] pb-[clamp(72px,9vw,128px)]">
-        <nav aria-label="Kruimelpad" className="mb-[clamp(28px,5vw,56px)] text-sm text-board-muted">
+    <header className="page-head tiles relative">
+      <div className="wrap relative pt-[clamp(20px,3vw,32px)] pb-[clamp(36px,5vw,64px)]">
+        <nav aria-label="Kruimelpad" className="mb-[clamp(20px,4vw,40px)] text-sm text-muted">
           <ol className="m-0 flex list-none flex-wrap gap-x-2 p-0">
             <li>
-              <Link href="/" className="text-board-muted no-underline hover:text-board-fg hover:underline">
+              <Link href="/" className="text-muted hover:text-fg">
                 Home
               </Link>
             </li>
             {crumbs.map((c) => (
-              <li key={c.href} className="before:mr-2 before:content-['/']">
-                <Link href={c.href} className="text-board-muted no-underline hover:text-board-fg hover:underline">
+              <li key={c.href} className="before:mr-2 before:content-['›']">
+                <Link href={c.href} className="text-muted hover:text-fg">
                   {c.label}
                 </Link>
               </li>
@@ -49,13 +49,13 @@ export function PageHeader({
           </ol>
         </nav>
         <div className={aside ? "grid items-end gap-10 min-[900px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : undefined}>
-          <Reveal className="min-w-0">
-            <p className="kicker !text-sun">{kicker}</p>
-            <h1 className={`${aside ? "text-[clamp(2.1rem,5vw,3.5rem)]" : "text-[clamp(2.1rem,6vw,4.4rem)]"} font-black tracking-[-0.03em]`}>{title}</h1>
-            {intro && <div className="mt-5 max-w-[52ch] text-lead text-board-muted">{intro}</div>}
-            {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
-          </Reveal>
-          {aside && <Reveal delay={0.1}>{aside}</Reveal>}
+          <div className="min-w-0">
+            <p className="kicker">{kicker}</p>
+            <h1 className="text-[clamp(2.2rem,5.5vw,4rem)]">{title}</h1>
+            {intro && <div className="mt-4 max-w-[58ch] text-lead text-muted">{intro}</div>}
+            {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
+          </div>
+          {aside && <div>{aside}</div>}
         </div>
         {sub && <SubNav items={sub} />}
       </div>
@@ -88,7 +88,7 @@ export function Block({
       >
         <Reveal className={split ? "min-[900px]:sticky min-[900px]:top-28" : "mb-10"}>
           {kicker && <p className="kicker">{kicker}</p>}
-          <h2 className={split ? "text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.02em]" : "h2"}>{title}</h2>
+          <h2 className={split ? "text-[clamp(1.75rem,3vw,2.4rem)]" : "h2"}>{title}</h2>
           {intro && <div className="mt-[18px] max-w-[46ch] text-muted">{intro}</div>}
         </Reveal>
         <Reveal className="min-w-0" delay={0.08}>{children}</Reveal>
@@ -104,7 +104,7 @@ export function Dots({ items, className = "" }: { items: React.ReactNode[]; clas
       {items.map((t, i) => (
         <li
           key={i}
-          className="relative pl-6 before:absolute before:top-[.6em] before:left-0 before:size-[9px] before:rounded-full before:bg-sun before:content-['']"
+          className="relative pl-6 before:absolute before:top-[.62em] before:left-0 before:size-[8px] before:bg-pool before:content-['']"
         >
           {t}
         </li>
@@ -117,11 +117,11 @@ export function Dots({ items, className = "" }: { items: React.ReactNode[]; clas
 export function Notice({ children, tone = "sun" }: { children: React.ReactNode; tone?: "sun" | "pool" }) {
   return (
     <div
-      className={`flex gap-3 rounded-2xl border-2 px-5 py-4 text-md ${
+      className={`flex gap-3 rounded-sm border px-5 py-4 text-md ${
         tone === "sun" ? "border-sun bg-sun/15" : "border-pool bg-pool/10"
       }`}
     >
-      <span aria-hidden="true" className={`mt-[.45em] size-2.5 flex-none rounded-full ${tone === "sun" ? "bg-sun" : "bg-pool"}`} />
+      <span aria-hidden="true" className={`mt-[.2em] w-1 flex-none self-stretch ${tone === "sun" ? "bg-sun" : "bg-pool"}`} />
       <div>{children}</div>
     </div>
   );
@@ -137,18 +137,18 @@ export function NextSteps({ items }: { items: { href: string; label: string; tex
           {items.map((it) => {
             const inner = (
               <>
-                <span className="font-display text-lg font-bold tracking-[-0.01em] text-fg">{it.label}</span>
+                <span className="font-display text-lg font-extrabold text-fg">{it.label}</span>
                 <span className="mt-1.5 block text-sm text-muted">{it.text}</span>
                 <span
                   aria-hidden="true"
-                  className="absolute top-6 right-6 grid size-9 place-items-center rounded-full bg-sun text-ink transition-transform group-hover:translate-x-1"
+                  className="absolute top-6 right-6 text-xl text-pool transition-transform group-hover:translate-x-1"
                 >
                   →
                 </span>
               </>
             );
             const cls =
-              "group relative block h-full rounded-[22px] border border-line bg-surface p-6 pr-20 no-underline transition hover:-translate-y-1 hover:shadow-[0_14px_40px_-18px_rgba(11,44,71,.45)]";
+              "group relative block h-full rounded-sm border border-line border-t-4 border-t-pool bg-surface p-6 pr-14 no-underline transition-colors hover:border-pool";
             return (
               <li key={it.href}>
                 {it.external ? (

@@ -13,7 +13,7 @@ export default function Page() {
     <>
       <PageHeader
         kicker="Werken bij Aarweide"
-        title="Een zomer aan het water"
+        title="Vacatures"
         intro={`Voor het zwemseizoen ${season.year} zocht het zwembad toezichthouders en leidinggevenden. Het seizoen loopt van eind april tot half september.`}
         crumbs={[{ href: "/stichting/", label: "Over ons" }]}
         sub={overNav}
@@ -26,9 +26,9 @@ export default function Page() {
       <section className="section-pad">
         <div className="wrap grid gap-4 min-[800px]:grid-cols-2">
           {vacatures.map((v) => (
-            <article key={v.title} className="flex flex-col rounded-[28px] border border-line bg-surface p-8">
+            <article key={v.title} className="flex flex-col rounded-md border border-line bg-surface p-8">
               <p className="kicker">Vacature</p>
-              <h2 className="text-2xl font-bold tracking-[-0.02em]">{v.title}</h2>
+              <h2 className="text-2xl font-bold ">{v.title}</h2>
               <p className="mt-3 mb-8 text-muted">{v.text}</p>
               <ExternalLink className="btn btn-line mt-auto self-start" href={v.href}>
                 Lees de vacature (pdf)

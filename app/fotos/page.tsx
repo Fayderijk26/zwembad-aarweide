@@ -14,7 +14,7 @@ export default function Page() {
     <>
       <PageHeader
         kicker="Foto's"
-        title="Een kijkje bij het water"
+        title="Foto's"
         intro="Het diepe bad, het recreatiebad met de glijbaan en het peuterbad. Klik op een foto om hem groot te bekijken."
       />
       <section className="section-pad">

@@ -67,7 +67,7 @@ export function Nav() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-line bg-white">
         <div ref={barRef} className="wrap flex min-h-16 items-center gap-6">
           <Link
             href="/"
@@ -76,11 +76,11 @@ export function Nav() {
           >
             <Logo />
             <span>
-              <span className="font-display text-[1.15rem] leading-none font-bold tracking-[-0.01em]">
-                Aarweide
+              <span className="block font-display text-[1.25rem] leading-none font-extrabold">
+                Zwembad Aarweide
               </span>
-              <span className="mt-1 block text-xs font-medium text-muted max-[480px]:hidden">
-                Openluchtzwembad Nieuwveen
+              <span className="mt-1 block text-xs text-muted max-[420px]:hidden">
+                Openluchtzwembad in Nieuwveen
               </span>
             </span>
           </Link>
@@ -89,10 +89,10 @@ export function Nav() {
           <ul className="m-0 hidden list-none items-center gap-1 p-0 min-[1000px]:flex">
             {nav.map((g) => {
               const active = isActive(g, path);
-              const cls = `relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold no-underline transition-colors ${
+              const cls = `relative flex items-center gap-1.5 px-3 py-2 text-md font-semibold no-underline transition-colors ${
                 active
-                  ? "text-fg after:absolute after:inset-x-3.5 after:-bottom-[3px] after:h-[3px] after:rounded-full after:bg-sun"
-                  : "text-fg/80 hover:bg-fg/5 hover:text-fg"
+                  ? "text-fg after:absolute after:inset-x-3 after:-bottom-[13px] after:h-1 after:bg-pool"
+                  : "text-fg/85 hover:text-pool"
               }`;
               if (!g.items) {
                 return (
@@ -146,7 +146,7 @@ export function Nav() {
                     hidden={!isOpen}
                     className="absolute top-full left-1/2 w-[340px] -translate-x-1/2 pt-3"
                   >
-                    <ul className="menu-pop m-0 list-none rounded-[20px] border border-line bg-surface p-2 shadow-[0_24px_60px_-20px_rgba(4,30,52,.45)]">
+                    <ul className="menu-pop m-0 list-none rounded-sm border border-line border-t-4 border-t-board bg-surface p-2 shadow-[0_12px_30px_-12px_rgba(15,34,54,.35)]">
                       {g.items.map((it) => {
                         const cur = norm(it.href) === norm(path);
                         return (
@@ -154,9 +154,9 @@ export function Nav() {
                             <Link
                               href={it.href}
                               aria-current={cur ? "page" : undefined}
-                              className={`block rounded-[14px] px-4 py-3 no-underline transition-colors ${cur ? "bg-sun/20" : "hover:bg-bg-alt"}`}
+                              className={`block rounded-sm px-4 py-3 no-underline transition-colors ${cur ? "bg-bg-alt" : "hover:bg-bg-alt"}`}
                             >
-                              <span className="block text-md font-semibold text-fg">
+                              <span className="block text-md font-bold text-fg">
                                 {it.label}
                               </span>
                               {it.text && (
@@ -175,8 +175,8 @@ export function Nav() {
             })}
           </ul>
 
-          <ExternalLink className="btn btn-sun btn-sm" href={links.tickets}>
-            Kaartjes
+          <ExternalLink className="btn btn-sun btn-sm whitespace-nowrap max-[360px]:hidden" href={links.tickets}>
+            Kaartjes<span className="max-[520px]:hidden"> kopen</span>
           </ExternalLink>
 
           {/* mobiel */}
@@ -219,7 +219,7 @@ export function Nav() {
               <li key={g.label} className="border-b border-white/15 py-4">
                 {g.items ? (
                   <>
-                    <p className="mb-2 text-xs font-bold tracking-[0.12em] text-sun uppercase">
+                    <p className="mb-2 text-sm font-bold text-sun">
                       {g.label}
                     </p>
                     <ul className="m-0 grid list-none gap-1 p-0">
@@ -230,7 +230,7 @@ export function Nav() {
                             aria-current={
                               norm(it.href) === norm(path) ? "page" : undefined
                             }
-                            className="block py-1.5 font-display text-xl font-bold tracking-[-0.01em] text-board-fg no-underline aria-[current=page]:text-sun"
+                            className="block py-1.5 font-display text-xl font-extrabold text-board-fg no-underline aria-[current=page]:text-sun"
                           >
                             {it.label}
                           </Link>
@@ -244,7 +244,7 @@ export function Nav() {
                     aria-current={
                       norm(g.href) === norm(path) ? "page" : undefined
                     }
-                    className="block py-1.5 font-display text-xl font-bold tracking-[-0.01em] text-board-fg no-underline aria-[current=page]:text-sun"
+                    className="block py-1.5 font-display text-xl font-extrabold text-board-fg no-underline aria-[current=page]:text-sun"
                   >
                     {g.label}
                   </Link>

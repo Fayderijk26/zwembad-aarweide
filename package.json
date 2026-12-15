@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "framer-motion": "^14.14.0",
+    "gray-matter": "^4.0.3",
+    "lucide-react": "^1.92.0",
+    "marked": "^18.4.2",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -14,7 +14,7 @@ export default function Page() {
     <>
       <PageHeader
         kicker={`Tarieven · seizoen ${season.year}`}
-        title="Eén keer of het hele seizoen"
+        title="Tarieven"
         intro="Koop een los kaartje aan de kassa of online. Kom je vaker? Dan is een abonnement voordeliger."
         crumbs={[{ href: "/openingstijden/", label: "Bezoek" }]}
         sub={bezoekNav}
@@ -29,9 +29,9 @@ export default function Page() {
 
       <section className="section-pad">
         <div className="wrap grid items-start gap-[clamp(28px,5vw,64px)] min-[900px]:grid-cols-[5fr_7fr]">
-          <div className="ticket-notch rounded-[24px] border-2 border-fg bg-surface p-8">
-            <span className="text-xs font-bold tracking-[0.1em] text-muted uppercase">Los kaartje</span>
-            <div className="mt-2 mb-2 font-display text-amount font-black tracking-[-0.03em] tabular-nums">{ticket.price}</div>
+          <div className="ticket-notch rounded-md border-2 border-fg bg-surface p-8">
+            <span className="text-sm font-bold text-muted">Los kaartje</span>
+            <div className="mt-2 mb-2 font-display text-amount font-extrabold whitespace-nowrap tabular-nums">{ticket.price}</div>
             {ticket.lines.map((l) => (
               <p key={l} className="mb-[.6em] text-muted">
                 {l}
@@ -65,9 +65,9 @@ export default function Page() {
             { label: "Volwassenen", price: subscriptions.single[0].price },
             { label: "Gezin, vanaf", price: subscriptions.family[0].price },
           ].map((s) => (
-            <div key={s.label} className="rounded-[20px] border border-line bg-surface p-6">
+            <div key={s.label} className="rounded-md border border-line bg-surface p-6">
               <span className="text-sm font-semibold text-muted">{s.label}</span>
-              <span className="mt-1 block font-display text-2xl font-black tabular-nums">{s.price}</span>
+              <span className="mt-1 block font-display text-xl font-extrabold whitespace-nowrap tabular-nums">{s.price}</span>
             </div>
           ))}
         </div>

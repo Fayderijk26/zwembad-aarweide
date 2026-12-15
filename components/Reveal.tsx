@@ -1,34 +1,17 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-const tags = { div: motion.div, ul: motion.ul, p: motion.p };
-
 /**
- * Laat een blok zacht omhoog komen als het in beeld scrolt.
- * Begint nooit volledig onzichtbaar, zodat de inhoud leesbaar blijft als JavaScript traag is.
+ * Was een scroll-animatie. Nu een gewoon blok: de inhoud staat er meteen, scherp en leesbaar.
+ * De naam blijft, zodat pagina's niet hoeven te veranderen.
  */
 export function Reveal({
   as = "div",
   className,
-  delay = 0,
   children,
 }: {
-  as?: keyof typeof tags;
+  as?: "div" | "ul" | "p";
   className?: string;
   delay?: number;
   children: React.ReactNode;
 }) {
-  const Tag = tags[as];
-  return (
-    <Tag
-      className={className}
-      initial={{ opacity: 0.4, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay }}
-    >
-      {children}
-    </Tag>
-  );
+  const Tag = as;
+  return <Tag className={className}>{children}</Tag>;
 }
